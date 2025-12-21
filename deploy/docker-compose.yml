@@ -1,0 +1,22 @@
+name: open-backend-baseline
+
+services:
+  db:
+    image: postgis/postgis:16-master
+    platform: linux/amd64
+    ports:
+      - "10067:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: baseline
+  qdrant:
+    image: qdrant/qdrant:latest
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant_storage:/qdrant/storage
+
+volumes:
+  qdrant_storage:

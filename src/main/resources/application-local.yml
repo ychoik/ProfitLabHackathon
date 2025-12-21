@@ -1,0 +1,43 @@
+app:
+  file:
+    storage:
+      local-root: ./storage
+  server:
+    base-url: http://localhost:8080
+
+spring:
+
+
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+
+  flyway:
+    enabled: true
+    clean-disabled: true
+    out-of-order: true
+
+  ai:
+    vectorstore:
+      qdrant:
+        host: ${QDRANT_HOST:localhost}
+        port: ${QDRANT_PORT:6334}
+        collection-name: ${QDRANT_COLLECTION_NAME:baseline_docs}
+        initialize-schema: true
+        use-tls: false
+
+    openai:
+      api-key: ${OPENAI_API_KEY}
+      chat:
+        options:
+          model: ${OPENAI_CHAT_MODEL:gpt-5-nano}
+          temperature: ${OPENAI_CHAT_TEMPERATURE:1}
+      embedding:
+        options:
+          model: ${OPENAI_EMBEDDING_MODEL:text-embedding-3-small}
+
+springdoc:
+  swagger-ui:
+    enabled: true

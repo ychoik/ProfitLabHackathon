@@ -1,0 +1,47 @@
+app:
+  file:
+    storage:
+      local-root: ./storage
+  server:
+    base-url: https://5open-api.kro.kr
+
+spring:
+  main:
+    banner-mode: log
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+
+  flyway:
+    enabled: true
+    clean-disabled: true
+    out-of-order: true
+
+  ai:
+    vectorstore:
+      qdrant:
+        host: ${QDRANT_HOST}
+        port: ${QDRANT_PORT}
+        collection-name: ${QDRANT_COLLECTION_NAME}
+        initialize-schema: true
+        use-tls: false
+
+    openai:
+      api-key: ${OPENAI_API_KEY}
+      chat:
+        options:
+          model: ${OPENAI_CHAT_MODEL}
+          temperature: ${OPENAI_CHAT_TEMPERATURE}
+      embedding:
+        options:
+          model: ${OPENAI_EMBEDDING_MODEL}
+
+springdoc:
+  swagger-ui:
+    enabled: true
+
+logging:
+  file:
+    name: /var/log/backend-baseline/app.log

@@ -1,0 +1,34 @@
+
+### 회원 등록
+POST {{BASE_URL}}/api/v1/members
+Content-Type: application/json
+
+{
+  "name": "kim1"
+}
+
+> {%
+    client.global.set("CREATED_MEMBER_ID", response.body.id);
+%}
+
+### 회원 정보 조회
+GET {{BASE_URL}}/api/v1/members/{{CREATED_MEMBER_ID}}
+
+
+### 내 정보 조회
+GET {{BASE_URL}}/api/v1/members/me
+X-User-Token: {{CREATED_MEMBER_ID}}
+
+
+### 내 정보 수정
+PUT {{BASE_URL}}/api/v1/members/me
+X-User-Token: {{CREATED_MEMBER_ID}}
+Content-Type: application/json
+
+{
+  "name": "lee"
+}
+
+### 회원 탈퇴
+DELETE {{BASE_URL}}/api/v1/members/me
+X-User-Token: {{CREATED_MEMBER_ID}}

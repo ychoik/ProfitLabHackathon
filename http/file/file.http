@@ -1,0 +1,52 @@
+
+### 파일 단일 업로드
+POST {{BASE_URL}}/api/v1/files
+Content-Type: multipart/form-data; boundary=boundary
+
+--boundary
+Content-Disposition: form-data; name="file"; filename="0002.jpg";
+Content-Type: image/jpeg
+
+< ./0002.jpg
+
+
+### 파일 다중 업로드
+POST {{BASE_URL}}/api/v1/files/bulk
+Content-Type: multipart/form-data; boundary=boundary
+
+--boundary
+Content-Disposition: form-data; name="request";type="application/json"
+Content-Type: application/json
+
+{
+  "title": "title0001",
+  "content": "content000001"
+}
+
+--boundary
+Content-Disposition: form-data; name="files"; filename="0001.jpg";
+Content-Type: image/jpeg
+
+< ./0001.jpg
+
+--boundary
+Content-Disposition: form-data; name="files"; filename="0002.jpg";
+Content-Type: image/jpeg
+
+< ./0002.jpg
+
+
+### 이미지 다중 업로드
+POST {{BASE_URL}}/api/v1/images
+Content-Type: multipart/form-data; boundary=boundary
+
+--boundary
+Content-Disposition: form-data; name="images"; filename="0002.jpg";
+Content-Type: image/jpeg
+
+< ./0001.jpg
+
+
+### 이미지 조회
+GET {{BASE_URL}}/api/v1/files/f3dae5d0a77d40d4820f6130e560778e
+

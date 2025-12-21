@@ -1,0 +1,4 @@
+### open ai 테스트
+# @timeout 600
+GET {{BASE_URL}}/api/v1/agents ? q = QDrant는 무슨포트를 쓰니?
+
