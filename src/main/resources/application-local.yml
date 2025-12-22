@@ -32,7 +32,7 @@ spring:
       api-key: ${OPENAI_API_KEY}
       chat:
         options:
-          model: ${OPENAI_CHAT_MODEL:gpt-5-nano}
+          model: ${OPENAI_CHAT_MODEL}
           temperature: ${OPENAI_CHAT_TEMPERATURE:1}
       embedding:
         options:
@@ -41,3 +41,8 @@ spring:
 springdoc:
   swagger-ui:
     enabled: true
+
+
+logging:
+  level:
+    org.springframework.ai: DEBUG

@@ -48,13 +48,15 @@ spring:
 
     openai:
       api-key: ${OPENAI_API_KEY}
+      base-url: ${OPENAI_BASE_URL}
       chat:
         options:
-          model: ${OPENAI_CHAT_MODEL:gpt-5-nano}
-          temperature: ${OPENAI_CHAT_TEMPERATURE:1}
+          model: ${OPENAI_CHAT_MODEL}
+          temperature: ${OPENAI_CHAT_TEMPERATURE}
       embedding:
         options:
-          model: ${OPENAI_EMBEDDING_MODEL:text-embedding-3-small}
+          model: ${OPENAI_EMBEDDING_MODEL}
+          dimensions: ${OPENAI_EMBEDDING_DIMENSIONS}
 
 springdoc:
   api-docs:
