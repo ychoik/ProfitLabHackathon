@@ -1,0 +1,9 @@
+###
+POST {{BASE_URL}}/api/v1/signUp
+Content-Type: application/json
+
+{
+  "loginId": "tester01",
+  "password": "password01",
+  "name": "Test Name 01"
+}

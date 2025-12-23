@@ -8,6 +8,9 @@ import lombok.NoArgsConstructor;
 import org.jspecify.annotations.NonNull;
 import org.springframework.util.Assert;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @Table(name = "member")
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
@@ -21,6 +24,9 @@ public class Member extends BaseEntity {
     @Column(name = "name", length = 128, nullable = false, unique = true)
     private String name;
 
+    @OneToMany(mappedBy = "member", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<MemberCredential> credentials = new ArrayList<>();
+
     public Member(@NonNull String name) {
         Assert.notNull(name, "Member name must not be null");
 
@@ -30,4 +36,9 @@ public class Member extends BaseEntity {
     public void modifyName(String name) {
         this.name = name;
     }
+
+    public void addCredential(MemberCredential credential) {
+        credentials.add(credential);
+    }
+
 }
