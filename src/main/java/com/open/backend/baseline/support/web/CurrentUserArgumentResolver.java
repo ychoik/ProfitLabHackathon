@@ -4,6 +4,8 @@ import com.open.backend.baseline.common.exception.ForbiddenException;
 import com.open.backend.baseline.common.exception.UnauthorizedException;
 import com.open.backend.baseline.support.security.AuthenticatedUser;
 import com.open.backend.baseline.support.security.CurrentUser;
+import com.open.backend.baseline.support.security.UserAuthenticator;
+import lombok.RequiredArgsConstructor;
 import org.springframework.core.MethodParameter;
 import org.springframework.stereotype.Component;
 import org.springframework.web.bind.support.WebDataBinderFactory;
@@ -12,13 +14,14 @@ import org.springframework.web.method.support.HandlerMethodArgumentResolver;
 import org.springframework.web.method.support.ModelAndViewContainer;
 
 import java.util.Arrays;
-import java.util.Set;
 
 import static com.open.backend.baseline.common.constant.Const.AUTH_HEADER;
 
 @Component
+@RequiredArgsConstructor
 public class CurrentUserArgumentResolver implements HandlerMethodArgumentResolver {
 
+    private final UserAuthenticator userAuthenticator;
 
     @Override
     public boolean supportsParameter(MethodParameter parameter) {
@@ -46,7 +49,7 @@ public class CurrentUserArgumentResolver implements HandlerMethodArgumentResolve
             throw new UnauthorizedException("Token header is required");
         }
 
-        AuthenticatedUser user = authenticate(token);
+        AuthenticatedUser user = userAuthenticator.authenticate(token);
 
         String[] requiredRoles = ann.roles();
         if (requiredRoles != null && requiredRoles.length > 0) {
@@ -57,24 +60,6 @@ public class CurrentUserArgumentResolver implements HandlerMethodArgumentResolve
         }
 
         return user;
-    }
-
-    //FIXME: 임시
-    private AuthenticatedUser authenticate(String token) {
-        Long userId;
-        try {
-            userId = extractUserIdFromToken(token);
-        } catch (NumberFormatException e) {
-            throw new UnauthorizedException("Invalid token");
-        }
-        if (userId == 1L) {
-            return new AuthenticatedUser(token, 1L, Set.of("ADMIN", "USER"));
-        }
-        return new AuthenticatedUser(token, userId, Set.of("USER"));
-    }
-
-    private Long extractUserIdFromToken(String token) {
-        return Long.valueOf(token);
     }
 
 }
