@@ -23,7 +23,7 @@ public class SignUpService {
     @Transactional
     public void signUp(SignUpCommand command) {
         if (credentialRepository.existsByCredentialTypeAndLoginId(CredentialType.LOCAL, command.loginId())) {
-            throw new BadRequestException("");
+            throw new BadRequestException("already existing login id");
         }
 
         Member member = new Member(command.name());
