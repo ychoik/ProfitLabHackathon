@@ -1,0 +1,14 @@
+###
+GET {{BASE_URL}}/api/v1/profiles/me
+X-User-Token: 1
+
+###
+PUT {{BASE_URL}}/api/v1/profiles/me
+X-User-Token: 1
+Content-Type: application/json
+
+{
+  "title": "Hello World2",
+  "publicEmail": "None"
+}
+

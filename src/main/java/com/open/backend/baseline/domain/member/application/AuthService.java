@@ -14,8 +14,9 @@ import org.springframework.transaction.annotation.Transactional;
 public class AuthService {
 
     private final MemberCredentialRepository credentialRepository;
+    private final SignUpService signUpService;
 
-    public LoginResult login(LoginCommand command) {
+    public LoginResult loginLocal(LocalLoginCommand command) {
         MemberCredential credential = credentialRepository.findByLoginIdAndCredentialType(command.loginId(), CredentialType.LOCAL)
                 .orElseThrow(() -> new BadRequestException("invalid login id or password"));
 
@@ -32,7 +33,24 @@ public class AuthService {
         return LoginResult.of(credential.getMember().getId());
     }
 
-    public record LoginCommand(String loginId, String password) {
+    public LoginResult loginApp(AppLoginCommand command) {
+        MemberCredential credential = credentialRepository.findByLoginIdAndCredentialType(command.uuid(), CredentialType.APP)
+                .orElseGet(() -> {
+                    signUpService.signUpApp(new SignUpService.AppSignUpCommand(command.uuid()));
+                    return credentialRepository.findByLoginIdAndCredentialType(command.uuid(), CredentialType.APP)
+                            .orElseThrow(() -> new BadRequestException("invalid login id"));
+                });
+
+        return LoginResult.of(credential.getMember().getId());
+    }
+
+    public sealed interface LoginCommand permits LocalLoginCommand, AppLoginCommand {
+    }
+
+    public record LocalLoginCommand(String loginId, String password) implements LoginCommand {
+    }
+
+    public record AppLoginCommand(String uuid) implements LoginCommand {
     }
 
     public record LoginResult(String token) {

@@ -23,17 +23,31 @@ class AuthController {
     private final AuthService authService;
 
     @PostMapping("/login")
-    @Operation(summary = "로그인")
+    @Operation(summary = "로그인 - id/pw 사용")
     @ApiResponse(responseCode = "200", description = "로그인 성공")
     @ApiBadRequestResponse
     @ApiConflictResponse
-    LoginResponse createMember(@RequestBody @Valid LoginRequest request) {
-        var result = authService.login(new AuthService.LoginCommand(
+    LoginResponse localLogin(@RequestBody @Valid LoginRequest request) {
+        var result = authService.loginLocal(new AuthService.LocalLoginCommand(
                 request.loginId(), request.password
         ));
         return new LoginResponse(result.token());
     }
 
+    @PostMapping("/login/app")
+    @Operation(summary = "모바일 로그인 - uuid 사용(최초 로그인 요청 시 uuid로 회원 생성)")
+    @ApiResponse(responseCode = "200", description = "로그인 성공")
+    @ApiBadRequestResponse
+    @ApiConflictResponse
+    LoginResponse appLogin(@RequestBody @Valid AppLoginRequest request) {
+        var result = authService.loginApp(new AuthService.AppLoginCommand(
+                request.uuid()
+        ));
+        return new LoginResponse(result.token());
+    }
+
+    record AppLoginRequest(@NotEmpty String uuid) {
+    }
 
     record LoginRequest(@NotEmpty String loginId, @NotEmpty String password) {
     }

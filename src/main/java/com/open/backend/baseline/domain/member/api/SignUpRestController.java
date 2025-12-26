@@ -29,7 +29,7 @@ class SignUpRestController {
     @ApiBadRequestResponse
     @ApiConflictResponse
     void signUp(@RequestBody @Valid SignUpRequest request) {
-        signUpService.signUp(new SignUpService.SignUpCommand(
+        signUpService.signUp(new SignUpService.LocalSignUpCommand(
                 request.loginId(), request.password(), request.name()
         ));
     }

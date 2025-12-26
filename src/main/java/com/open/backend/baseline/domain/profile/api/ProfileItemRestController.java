@@ -1,6 +1,8 @@
 package com.open.backend.baseline.domain.profile.api;
 
 import com.open.backend.baseline.domain.profile.api.dto.*;
+import com.open.backend.baseline.domain.profile.application.ProfileItemService;
+import com.open.backend.baseline.domain.profile.domain.CreateProfileItemSpec;
 import com.open.backend.baseline.support.docs.ApiBadRequestResponse;
 import com.open.backend.baseline.support.docs.ApiNotFoundResponse;
 import com.open.backend.baseline.support.docs.ApiOkResponse;
@@ -24,6 +26,8 @@ import static com.open.backend.baseline.common.constant.Const.USER_TOKEN_SCHEME;
 @RequiredArgsConstructor
 @Tag(name = "Profile Item", description = "프로필 항목")
 class ProfileItemRestController {
+
+    private final ProfileItemService profileItemService;
 
 
     @GetMapping("/sections/{sectionId}/items")
@@ -66,7 +70,18 @@ class ProfileItemRestController {
     RegisterItemResponse registerItem(@CurrentUser AuthenticatedUser user,
                                       @PathVariable Long sectionId,
                                       @RequestBody @Valid RegisterItemRequest request) {
-        return new RegisterItemResponse(1L);
+        Long itemId = profileItemService.registerProfileItem(new ProfileItemService.RegisterProfileItemCommand(
+                user.getUserId(),
+                sectionId,
+                List.of(new CreateProfileItemSpec(
+                        request.name(),
+                        request.description(),
+                        request.hiddenDescription(),
+                        request.sortOrder(),
+                        request.content()
+                ))
+        )).itemIds().getFirst();
+        return new RegisterItemResponse(itemId);
     }
 
     @PutMapping("/sections/{sectionId}/items/{itemId}")

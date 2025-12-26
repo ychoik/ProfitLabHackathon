@@ -4,6 +4,8 @@ import com.open.backend.baseline.domain.profile.api.dto.ModifySectionRequest;
 import com.open.backend.baseline.domain.profile.api.dto.RegisterSectionRequest;
 import com.open.backend.baseline.domain.profile.api.dto.RegisterSectionResponse;
 import com.open.backend.baseline.domain.profile.api.dto.SectionListResponse;
+import com.open.backend.baseline.domain.profile.application.ProfileSectionService;
+import com.open.backend.baseline.domain.profile.domain.CreateProfileSectionSpec;
 import com.open.backend.baseline.support.docs.ApiBadRequestResponse;
 import com.open.backend.baseline.support.docs.ApiNotFoundResponse;
 import com.open.backend.baseline.support.docs.ApiOkResponse;
@@ -27,6 +29,9 @@ import static com.open.backend.baseline.common.constant.Const.USER_TOKEN_SCHEME;
 @Tag(name = "Profile Section", description = "프로필 섹션")
 class ProfileSectionRestController {
 
+    private final ProfileSectionService profileSectionService;
+
+
     @GetMapping
     @Operation(summary = "프로필 섹션 목록 조회")
     @SecurityRequirement(name = USER_TOKEN_SCHEME)
@@ -47,7 +52,19 @@ class ProfileSectionRestController {
     @ApiBadRequestResponse
     RegisterSectionResponse createSection(@CurrentUser AuthenticatedUser user,
                                           @RequestBody @Valid RegisterSectionRequest request) {
-        return new RegisterSectionResponse(1L);
+        Long sectionId = profileSectionService.registerSection(new ProfileSectionService.RegisterSectionCommand(
+                user.getUserId(),
+                List.of(
+                        new CreateProfileSectionSpec(
+                                request.sectionType(),
+                                request.name(),
+                                request.description(),
+                                request.hiddenDescription(),
+                                request.sortOrder()
+                        )
+                )
+        )).sectionIds().getFirst();
+        return new RegisterSectionResponse(sectionId);
     }
 
     @PutMapping("/{sectionId}")

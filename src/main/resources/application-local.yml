@@ -8,11 +8,10 @@ app:
 spring:
 
 
-
   jpa:
     hibernate:
       ddl-auto: validate
-    show-sql: true
+    show-sql: false
 
   flyway:
     enabled: true

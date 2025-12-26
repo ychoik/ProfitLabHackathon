@@ -1,7 +1,9 @@
 package com.open.backend.baseline.domain.profile.api.dto;
 
+import com.open.backend.baseline.domain.profile.domain.ProfileSectionType;
+
 public record RegisterSectionRequest(
-        String sectionType,
+        ProfileSectionType sectionType,
         String name,
         String description,
         String hiddenDescription,

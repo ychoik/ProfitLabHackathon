@@ -10,9 +10,9 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class ChatClientConfig {
 
-    @Bean
-    ChatClient chatClient(ChatClient.Builder builder,
-                          VectorStore vectorStore) {
+    @Bean(name = "ragChatClient")
+    ChatClient ragChatClient(ChatClient.Builder builder,
+                             VectorStore vectorStore) {
         var system = """
                         너는 해커톤 서버의 기술문서 Q&A 봇이다.
                         주어진 컨텍스트에 근거해서만 답해라.
@@ -26,4 +26,10 @@ public class ChatClientConfig {
                 )
                 .build();
     }
+
+    @Bean(name = "simpleChatClient")
+    ChatClient simpleChatClient(ChatClient.Builder builder) {
+        return builder.build();
+    }
+
 }

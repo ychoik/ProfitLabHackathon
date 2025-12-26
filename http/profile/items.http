@@ -1,0 +1,60 @@
+
+### 프로필 항목 목록 조회
+GET {{BASE_URL}}/api/v1/profiles/sections/{{CREATED_SECTION_ID}}/items
+X-User-Token: 1
+
+> {%
+    client.global.set("ITEM_ID", 1);
+%}
+
+### 프로필 항목 단건 조회
+GET {{BASE_URL}}/api/v1/profiles/sections/{{CREATED_SECTION_ID}}/items/{{ITEM_ID}}
+X-User-Token: 1
+
+### 프로필 항목 등록
+POST {{BASE_URL}}/api/v1/profiles/sections/1/items
+X-User-Token: 1
+Content-Type: application/json
+
+{
+  "name": "PostgreSQL",
+  "description": "이걸로 벡터 검색도 해봤어요",
+  "hiddenDescription": "데이터베이스 기술",
+  "sortOrder": 1,
+  "content": {
+    "proficiency": "advanced",
+    "yearsOfExperience": 2,
+    "tags": [
+      "database",
+      "backend"
+    ]
+  }
+}
+
+> {%
+    client.global.set("CREATED_ITEM_ID", response.body.id);
+%}
+
+### 프로필 항목 수정
+PUT {{BASE_URL}}/api/v1/profiles/sections/{{CREATED_SECTION_ID}}/items/{{CREATED_ITEM_ID}}
+X-User-Token: 1
+Content-Type: application/json
+
+{
+  "title": "PostgreSQL (Advanced)",
+  "hiddenDescription": "수정된 설명",
+  "content": {
+    "proficiency": "expert",
+    "yearsOfExperience": 3,
+    "tags": [
+      "database",
+      "backend",
+      "vector-search"
+    ]
+  },
+  "sortOrder": 2
+}
+
+### 프로필 항목 삭제
+DELETE {{BASE_URL}}/api/v1/profiles/sections/{{CREATED_SECTION_ID}}/items/{{CREATED_ITEM_ID}}
+X-User-Token: 1

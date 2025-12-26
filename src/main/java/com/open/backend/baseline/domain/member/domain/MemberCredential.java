@@ -39,4 +39,13 @@ public class MemberCredential extends BaseEntity {
         return memberCredential;
     }
 
+    public static MemberCredential app(Member member, String uuid) {
+        MemberCredential memberCredential = new MemberCredential();
+        memberCredential.member = member;
+        memberCredential.credentialType = CredentialType.APP;
+        memberCredential.loginId = uuid;
+        memberCredential.passwordHash = null;
+        return memberCredential;
+    }
+
 }
