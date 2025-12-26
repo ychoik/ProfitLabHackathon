@@ -54,6 +54,10 @@ dependencies {
     annotationProcessor("io.github.openfeign.querydsl:querydsl-apt:6.1:jakarta")
     implementation("io.github.openfeign.querydsl:querydsl-jpa:6.1")
 
+    // qr code
+    implementation("com.google.zxing:core:3.5.4")
+    implementation("com.google.zxing:javase:3.5.4")
+
     testImplementation("org.springframework.boot:spring-boot-starter-test")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
