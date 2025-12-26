@@ -1,0 +1,55 @@
+###
+POST {{BASE_URL}}/api/v1/auth/login/app
+Content-Type: application/json
+
+{
+  "uuid": "test-uuid-12345"
+}
+
+> {%
+    client.global.set("MEMBER_ID", response.body.token);
+%}
+
+
+###
+GET {{BASE_URL}}/api/v1/members/me
+X-User-Token: {{MEMBER_ID}}
+
+
+### 프로필 섹션 등록
+POST {{BASE_URL}}/api/v1/profiles/sections
+X-User-Token: {{MEMBER_ID}}
+Content-Type: application/json
+
+{
+  "sectionType": "PROJECT",
+  "name": "기본 정보1",
+  "description": "이름, 연락처, 소개 등",
+  "hiddenDescription": "사용자 기본 정보 섹션",
+  "sortOrder": 1
+}
+
+> {%
+    client.global.set("CREATED_SECTION_ID", response.body.sectionId);
+%}
+
+
+### 프로필 항목 등록
+POST {{BASE_URL}}/api/v1/profiles/sections/{{CREATED_SECTION_ID}}/items
+X-User-Token: {{MEMBER_ID}}
+Content-Type: application/json
+
+{
+  "name": "PostgreSQL",
+  "description": "이걸로 벡터 검색도 해봤어요",
+  "hiddenDescription": "데이터베이스 기술",
+  "sortOrder": 1,
+  "content": {
+    "proficiency": "advanced",
+    "yearsOfExperience": 2,
+    "tags": [
+      "database",
+      "backend"
+    ]
+  }
+}
