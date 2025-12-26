@@ -69,7 +69,7 @@ class ProfileItemRestController {
     }
 
     @PostMapping("/sections/{sectionId}/items")
-    @Operation(summary = "프로필 항목 등록")
+    @Operation(summary = "[⭕}프로필 항목 등록")
     @SecurityRequirement(name = USER_TOKEN_SCHEME)
     @ApiResponse(responseCode = "200", description = "프로필 항목 등록 성공")
     @ApiBadRequestResponse
@@ -97,7 +97,7 @@ class ProfileItemRestController {
      */
     // @Transactional // [수정된 부분] @Transactional은 서비스 계층으로 이동했으므로 컨트롤러에서는 삭제합니다.
     @PutMapping("/sections/{sectionId}/items/{itemId}")
-    @Operation(summary = "프로필 항목 수정")
+    @Operation(summary = "[⭕]프로필 항목 수정")
     @SecurityRequirement(name = USER_TOKEN_SCHEME)
     @ApiOkResponse
     @ApiBadRequestResponse

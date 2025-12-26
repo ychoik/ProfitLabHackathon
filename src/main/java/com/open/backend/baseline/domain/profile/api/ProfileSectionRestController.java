@@ -46,7 +46,7 @@ class ProfileSectionRestController {
     }
 
     @PostMapping
-    @Operation(summary = "프로필 섹션 등록")
+    @Operation(summary = "[⭕]프로필 섹션 등록")
     @SecurityRequirement(name = USER_TOKEN_SCHEME)
     @ApiResponse(responseCode = "200", description = "프로필 섹션 등록 성공")
     @ApiBadRequestResponse
@@ -69,7 +69,7 @@ class ProfileSectionRestController {
 
     @PutMapping("/{sectionId}")
     @SecurityRequirement(name = USER_TOKEN_SCHEME)
-    @Operation(summary = "프로필 섹션 수정")
+    @Operation(summary = "[⭕]프로필 섹션 수정")
     @ApiOkResponse
     @ApiBadRequestResponse
     @ApiNotFoundResponse
