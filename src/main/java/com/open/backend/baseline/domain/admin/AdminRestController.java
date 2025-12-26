@@ -4,6 +4,7 @@ import com.open.backend.baseline.domain.agent.application.AiPromptRequestDto;
 import com.open.backend.baseline.domain.agent.application.AiPromptRequestQueryService;
 import com.open.backend.baseline.domain.agent.domain.RequestStatus;
 import com.open.backend.baseline.domain.agent.infra.AiPromptRequestListViewDto;
+import com.open.backend.baseline.domain.introduction.application.IntroductionListViewDto;
 import com.open.backend.baseline.domain.profile.application.ProfileDto;
 import com.open.backend.baseline.domain.profile.application.ProfileService;
 import com.open.backend.baseline.domain.shared.PageResponse;
@@ -108,6 +109,19 @@ public class AdminRestController {
     @ApiNotFoundResponse
     AiPromptRequestDto getRequestDetail(@PathVariable Long requestId) {
         return aiPromptRequestQueryService.getRequestDetail(requestId);
+    }
+
+    @GetMapping("/introductions")
+    @Operation(summary = "모든 회원 소개글 목록 조회")
+    @ApiOkResponse
+    @ApiBadRequestResponse
+    PageResponse<IntroductionListViewDto> getAllIntroductions(@RequestParam(required = false) Long memberId,
+                                                              @RequestParam(defaultValue = "0") int page,
+                                                              @RequestParam(defaultValue = "20") int size,
+                                                              @RequestParam(defaultValue = "createdAt,desc") String[] sort) {
+        Pageable pageable = PageRequest.of(page, size, Sort.by(parseSort(sort)));
+
+        return adminService.getAllIntroductions(memberId, pageable);
     }
 
 

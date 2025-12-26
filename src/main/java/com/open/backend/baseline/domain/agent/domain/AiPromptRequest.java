@@ -29,6 +29,9 @@ public class AiPromptRequest extends BaseEntity {
     @Column(name = "member_id", nullable = false)
     private Long memberId;
 
+    @Column(name = "introduction_id") //FIXME
+    private Long introductionId;
+
     @Column(name = "profile_snapshot", nullable = false, columnDefinition = "jsonb")
     @JdbcTypeCode(SqlTypes.JSON)
     private Map<String, Object> profileSnapshot;
@@ -66,12 +69,14 @@ public class AiPromptRequest extends BaseEntity {
 
 
     public AiPromptRequest(Long memberId,
+                           Long introductionId,
                            Map<String, Object> profileSnapshot,
                            String aiProvider,
                            String modelName,
                            String systemPromptText,
                            String userPromptText) {
         Assert.notNull(memberId, "memberId must not be null");
+        Assert.notNull(introductionId, "introductionId must not be null");
         Assert.notNull(profileSnapshot, "profileSnapshot must not be null");
         Assert.hasText(aiProvider, "aiProvider must not be empty");
         Assert.hasText(modelName, "modelName must not be empty");
@@ -79,6 +84,7 @@ public class AiPromptRequest extends BaseEntity {
         Assert.hasText(userPromptText, "userPromptText must not be empty");
 
         this.memberId = memberId;
+        this.introductionId = introductionId;
         this.profileSnapshot = profileSnapshot;
         this.aiProvider = aiProvider;
         this.modelName = modelName;

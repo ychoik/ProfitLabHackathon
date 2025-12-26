@@ -12,7 +12,7 @@ import org.springframework.data.repository.query.Param;
 import java.util.List;
 import java.util.Optional;
 
-public interface IntroductionRepository extends JpaRepository<Introduction, Long> {
+public interface IntroductionRepository extends JpaRepository<Introduction, Long>, IntroductionCustomRepository {
 
     List<Introduction> findByMember_Id(Long memberId);
 

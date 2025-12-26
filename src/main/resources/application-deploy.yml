@@ -4,6 +4,7 @@ app:
       local-root: ./storage
   server:
     base-url: https://5open-api.kro.kr
+    frontend-base-url: https://5open-api.kro.kr
 
 spring:
   main:

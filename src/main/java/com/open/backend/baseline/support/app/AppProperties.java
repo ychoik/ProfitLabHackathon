@@ -13,6 +13,6 @@ public record AppProperties(
         }
     }
 
-    public record Server(String baseUrl) {
+    public record Server(String baseUrl, String frontendBaseUrl) {
     }
 }

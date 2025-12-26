@@ -2,9 +2,13 @@ package com.open.backend.baseline.domain.admin;
 
 import com.open.backend.baseline.domain.agent.application.IntroductionAiService;
 import com.open.backend.baseline.domain.introduction.application.GenerateIntroductionService;
+import com.open.backend.baseline.domain.introduction.application.IntroductionListViewDto;
+import com.open.backend.baseline.domain.introduction.application.IntroductionQueryService;
 import com.open.backend.baseline.domain.member.infra.MemberRepository;
 import com.open.backend.baseline.domain.profile.application.ProfileService;
+import com.open.backend.baseline.domain.shared.PageResponse;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -19,6 +23,7 @@ public class AdminService {
     private final IntroductionAiService introductionAiService;
     private final GenerateIntroductionService generateIntroductionService;
     private final ProfileService profileService;
+    private final IntroductionQueryService introductionQueryService;
 
     public List<MemberListDto> getAllMembers() {
         return memberRepository.findAll().stream()
@@ -54,6 +59,10 @@ public class AdminService {
     public String generateIntroduction(Long memberId) {
         var profileDto = profileService.getProfile(memberId);
         return introductionAiService.restructureProfile(profileDto);
+    }
+
+    public PageResponse<IntroductionListViewDto> getAllIntroductions(Long memberId, Pageable pageable) {
+        return introductionQueryService.getIntroductionList(memberId, pageable);
     }
 
 

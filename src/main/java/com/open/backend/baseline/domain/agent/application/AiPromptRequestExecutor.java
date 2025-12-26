@@ -4,29 +4,25 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.open.backend.baseline.domain.agent.domain.AiPromptRequest;
 import com.open.backend.baseline.domain.agent.infra.AiPromptRequestRepository;
+import com.open.backend.baseline.domain.introduction.application.IntroductionService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.ai.chat.client.ChatClient;
-import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Map;
 
 @Service
+@RequiredArgsConstructor
 public class AiPromptRequestExecutor {
 
     private final AiPromptRequestRepository requestRepository;
-    private final ChatClient chatClient;
+    private final ChatClient simpleChatClient;
     private final ObjectMapper objectMapper;
+    private final ApplicationEventPublisher publisher;
+    private final IntroductionService introductionService;
 
-    public AiPromptRequestExecutor(
-            AiPromptRequestRepository requestRepository,
-            @Qualifier("simpleChatClient") ChatClient chatClient,
-            ObjectMapper objectMapper
-    ) {
-        this.requestRepository = requestRepository;
-        this.chatClient = chatClient;
-        this.objectMapper = objectMapper;
-    }
 
     @Transactional
     public void execute(Long requestId) {
@@ -41,21 +37,14 @@ public class AiPromptRequestExecutor {
         try {
             String userPrompt = renderUserPrompt(req);
 
-            String content = chatClient.prompt()
+            var result = simpleChatClient.prompt()
                     .system(req.getSystemPromptText())
                     .user(userPrompt)
                     .call()
-                    .content();
+                    .entity(IntroductionGenerationResult.class);
 
-//            String content = response.getContent();
-//            var chatResponse = response.chatResponse();
-
-            Map<String, Object> snapshot = Map.of(
-                    "content", content
-            );
-
-            req.complete(snapshot, content);
-
+            req.complete(toMap(result), result.toString());
+            publisher.publishEvent(IntroductionGenerationCompleteEvent.from(result, req.getMemberId(), req.getIntroductionId()));
         } catch (Exception e) {
             req.fail(safeMessage(e));
         }
@@ -69,6 +58,10 @@ public class AiPromptRequestExecutor {
             return text.replace("{{PROFILE_JSON}}", json);
         }
         return text;
+    }
+
+    public Map<String, Object> toMap(Object value) {
+        return objectMapper.convertValue(value, Map.class);
     }
 
     private String toPrettyJson(Object o) {

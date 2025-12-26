@@ -33,6 +33,9 @@ public class Introduction extends BaseEntity {
     @Column(name = "content", columnDefinition = "TEXT")
     private String content;
 
+    @Column(name = "qr_code", columnDefinition = "TEXT")
+    private String qrCode;
+
     @Column(name = "visibility", nullable = false, length = 30)
     @Enumerated(EnumType.STRING)
     private IntroductionVisibility visibility;
@@ -51,11 +54,11 @@ public class Introduction extends BaseEntity {
 
     public Introduction(CreateIntroductionSpec spec) {
         this.member = spec.member();
-        this.title = spec.title();
-        this.content = spec.content();
-        this.visibility = spec.visibility();
-        this.status = spec.status();
-        this.tags = spec.tags() != null ? new ArrayList<>(spec.tags()) : new ArrayList<>();
+//        this.title = spec.title();
+//        this.content = spec.content();
+        this.visibility = IntroductionVisibility.PUBLIC;
+        this.status = IntroductionStatus.DRAFT;
+//        this.tags = spec.tags() != null ? new ArrayList<>(spec.tags()) : new ArrayList<>();
     }
 
     void addSection(IntroductionSection section) {
@@ -87,4 +90,10 @@ public class Introduction extends BaseEntity {
     public void changeVisibility(IntroductionVisibility visibility) {
         this.visibility = visibility;
     }
+
+    public void publishWithQrCode(String qrCode) {
+        this.status = IntroductionStatus.PUBLISHED;
+        this.qrCode = qrCode;
+    }
+
 }
