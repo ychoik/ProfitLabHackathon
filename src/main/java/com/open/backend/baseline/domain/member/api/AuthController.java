@@ -35,7 +35,7 @@ class AuthController {
     }
 
     @PostMapping("/login/app")
-    @Operation(summary = "모바일 로그인 - uuid 사용(최초 로그인 요청 시 uuid로 회원 생성)")
+    @Operation(summary = "[⭕] 모바일 로그인 - uuid 사용(최초 로그인 요청 시 uuid로 회원 생성)")
     @ApiResponse(responseCode = "200", description = "로그인 성공")
     @ApiBadRequestResponse
     @ApiConflictResponse

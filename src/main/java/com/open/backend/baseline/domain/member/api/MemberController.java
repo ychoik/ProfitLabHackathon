@@ -35,7 +35,7 @@ class MemberController {
     }
 
     @GetMapping("/me")
-    @Operation(summary = "내 정보 조회")
+    @Operation(summary = "[⭕] 내 정보 조회")
     @SecurityRequirement(name = USER_TOKEN_SCHEME)
     @ApiOkResponse
     @ApiBadRequestResponse

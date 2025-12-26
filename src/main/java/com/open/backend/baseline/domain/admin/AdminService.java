@@ -54,7 +54,7 @@ public class AdminService {
                 "solar-pro2",
                 command.systemPrompt(),
                 command.userPrompt()
-        );
+        ).aiPromptRequestId();
     }
 
     public String generateIntroduction(Long memberId) {

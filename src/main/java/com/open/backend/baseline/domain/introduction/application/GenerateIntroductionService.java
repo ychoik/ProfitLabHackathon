@@ -33,11 +33,11 @@ public class GenerateIntroductionService {
             """;
 
     // Admin용
-    public Long requestGeneration(Long memberId,
-                                  String aiProvider,
-                                  String aiModel,
-                                  String systemPrompt,
-                                  String userPrompt) {
+    public GenerateIntroductionResult requestGeneration(Long memberId,
+                                                        String aiProvider,
+                                                        String aiModel,
+                                                        String systemPrompt,
+                                                        String userPrompt) {
         ProfileDto profile = profileService.getProfile(memberId);
         Long introductionId = introductionService.registerIntroduction(new IntroductionService.RegisterIntroductionCommand(
                 memberId
@@ -51,11 +51,14 @@ public class GenerateIntroductionService {
                 systemPrompt,
                 userPrompt
         );
-        return aiPromptRequestRepository.save(promptRequest).getId();
+        return new GenerateIntroductionResult(
+                memberId, introductionId,
+                aiPromptRequestRepository.save(promptRequest).getId()
+        );
     }
 
     // 사용자용
-    public Long requestGeneration(Long memberId) {
+    public GenerateIntroductionResult requestGeneration(Long memberId) {
         return requestGeneration(
                 memberId,
                 "UpStageAI",
@@ -76,4 +79,12 @@ public class GenerateIntroductionService {
             return String.valueOf(value);
         }
     }
+
+    public record GenerateIntroductionResult(
+            Long memberId,
+            Long introductionId,
+            Long aiPromptRequestId
+    ) {
+    }
+
 }

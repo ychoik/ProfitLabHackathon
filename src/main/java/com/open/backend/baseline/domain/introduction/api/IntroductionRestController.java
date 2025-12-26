@@ -1,16 +1,24 @@
 package com.open.backend.baseline.domain.introduction.api;
 
-import com.open.backend.baseline.domain.introduction.api.dto.*;
-import com.open.backend.baseline.support.docs.*;
+import com.open.backend.baseline.domain.introduction.api.dto.GenerateIntroductionRequest;
+import com.open.backend.baseline.domain.introduction.api.dto.GenerateIntroductionResponse;
+import com.open.backend.baseline.domain.introduction.application.GenerateIntroductionService;
+import com.open.backend.baseline.domain.introduction.application.IntroductionDto;
+import com.open.backend.baseline.domain.introduction.application.IntroductionService;
+import com.open.backend.baseline.support.docs.ApiBadRequestResponse;
+import com.open.backend.baseline.support.docs.ApiNotFoundResponse;
+import com.open.backend.baseline.support.docs.ApiOkResponse;
+import com.open.backend.baseline.support.security.AuthenticatedUser;
+import com.open.backend.baseline.support.security.CurrentUser;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-import java.util.Map;
+import static com.open.backend.baseline.common.constant.Const.USER_TOKEN_SCHEME;
 
 @RestController
 @RequestMapping("/api/v1/introductions")
@@ -18,56 +26,32 @@ import java.util.Map;
 @Tag(name = "Introduction", description = "소개 관리")
 class IntroductionRestController {
 
+    private final GenerateIntroductionService generateIntroductionService;
+    private final IntroductionService introductionService;
+
     @PostMapping("/generate")
-    @Operation(summary = "소개 생성 요청")
+    @SecurityRequirement(name = USER_TOKEN_SCHEME)
+    @Operation(
+            summary = "[⭕] 소개 생성 요청 - 요청 접수만 처리, 생성 완료는 별도 처리",
+            description = """
+                    생성 시 status가 DRAFT로 시작하며, 생성 완료 후 PUBLISHED 상태 변경됩니다.
+                    생성 후 별도 알림이나 콜백은 없으며, polling 방식으로 상태를 조회해야 합니다.
+                    """
+    )
     @ApiResponse(responseCode = "200", description = "소개 생성 요청 성공")
     @ApiBadRequestResponse
-    GenerateIntroductionResponse generateIntroduction(@RequestBody @Valid GenerateIntroductionRequest request) {
-        return new GenerateIntroductionResponse("intro_001", "processing");
-    }
-
-    @GetMapping
-    @Operation(summary = "소개 목록 조회")
-    @ApiOkResponse
-    IntroductionListResponse listIntroductions(
-            @RequestParam(required = false, defaultValue = "1") Integer page,
-            @RequestParam(required = false, defaultValue = "10") Integer size,
-            @RequestParam(required = false) String status) {
-        return new IntroductionListResponse(
-                List.of(
-                        new IntroductionSummary("intro_002", "completed", "해커톤 팀원",
-                                "casual", "medium", "2025-01-15T14:00:00Z", "2025-01-15T14:00:30Z"),
-                        new IntroductionSummary("intro_001", "completed", "채용 담당자",
-                                "professional", "long", "2025-01-14T10:00:00Z", "2025-01-14T10:01:00Z")
-                ),
-                new PaginationInfo(1, 1, 2, 10)
-        );
+    GenerateIntroductionResponse generateIntroduction(@CurrentUser AuthenticatedUser user,
+                                                      @RequestBody @Valid GenerateIntroductionRequest request) {
+        return new GenerateIntroductionResponse(generateIntroductionService.requestGeneration(request.memberId()).introductionId());
     }
 
     @GetMapping("/{introductionId}")
-    @Operation(summary = "소개 단건 조회")
+    @Operation(summary = "[⭕] 소개 단건 조회")
     @ApiOkResponse
     @ApiNotFoundResponse
-    IntroductionDetailResponse getIntroductionDetail(@PathVariable String introductionId) {
-        return new IntroductionDetailResponse("intro_002", "completed",
-                "해커톤 팀원", "casual", "medium",
-                List.of(
-                        new IntroductionSection("sect_002", "techStack", "기술 스택", 1,
-                                List.of(
-                                        new IntroductionItem("item_001", "백엔드: Java 21 + Spring Boot 3",
-                                                Map.of("description", "2년간 Spring 생태계에서 RESTful API 개발 경험"), 1)
-                                ))
-                ),
-                "2025-01-15T14:00:00Z", "2025-01-15T14:00:30Z"
-        );
-    }
-
-    @DeleteMapping("/{introductionId}")
-    @Operation(summary = "소개 삭제")
-    @ApiOkResponse
-    @ApiNotFoundResponse
-    void deleteIntroduction(@PathVariable String introductionId) {
-        // No-op for mock
+    IntroductionDto getIntroductionDetail(@CurrentUser AuthenticatedUser user,
+                                          @PathVariable Long introductionId) {
+        return introductionService.getIntroduction(user.getUserId(), introductionId);
     }
 
 }
