@@ -56,4 +56,19 @@ public class ProfileItem extends BaseEntity {
         this.content = spec.content();
     }
 
+    /**
+     * [수정된 부분] 프로필 항목의 정보를 수정합니다.
+     * 이 메소드는 컨트롤러에서 요청 DTO의 값들을 받아 엔티티의 상태를 변경하는 역할을 합니다.
+     *
+     * @param name 항목 이름 (API의 title에 해당)
+     * @param hiddenDescription 숨은 설명
+     * @param sortOrder 정렬 순서
+     * @param content 기타 내용 (JSON 형식)
+     */
+    public void update(String name, String hiddenDescription, Integer sortOrder, Map<String, Object> content) {
+        this.name = name;
+        this.hiddenDescription = hiddenDescription;
+        this.sortOrder = sortOrder;
+        this.content = content;
+    }
 }

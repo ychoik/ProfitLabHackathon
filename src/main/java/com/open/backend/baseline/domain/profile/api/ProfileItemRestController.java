@@ -1,6 +1,10 @@
 package com.open.backend.baseline.domain.profile.api;
 
-import com.open.backend.baseline.domain.profile.api.dto.*;
+import com.open.backend.baseline.domain.profile.api.dto.ItemListResponse;
+import com.open.backend.baseline.domain.profile.api.dto.ItemDetailResponse;
+import com.open.backend.baseline.domain.profile.api.dto.RegisterItemRequest;
+import com.open.backend.baseline.domain.profile.api.dto.RegisterItemResponse;
+import com.open.backend.baseline.domain.profile.api.dto.ModifyItemRequest;
 import com.open.backend.baseline.domain.profile.application.ProfileItemService;
 import com.open.backend.baseline.domain.profile.domain.CreateProfileItemSpec;
 import com.open.backend.baseline.support.docs.ApiBadRequestResponse;
@@ -12,6 +16,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
+// import jakarta.transaction.Transactional; // [수정된 부분] @Transactional은 서비스 계층으로 이동했으므로 삭제
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
@@ -28,6 +33,8 @@ import static com.open.backend.baseline.common.constant.Const.USER_TOKEN_SCHEME;
 class ProfileItemRestController {
 
     private final ProfileItemService profileItemService;
+    // [수정된 부분] ProfileRepository는 서비스 계층으로 이동했으므로 컨트롤러에서는 삭제합니다.
+    // private final ProfileRepository profileRepository;
 
 
     @GetMapping("/sections/{sectionId}/items")
@@ -84,6 +91,11 @@ class ProfileItemRestController {
         return new RegisterItemResponse(itemId);
     }
 
+    /**
+     * [수정된 부분] 프로필 항목을 수정합니다.
+     * 실제 로직은 서비스 계층으로 위임하고, 컨트롤러는 요청을 전달하는 역할만 수행합니다.
+     */
+    // @Transactional // [수정된 부분] @Transactional은 서비스 계층으로 이동했으므로 컨트롤러에서는 삭제합니다.
     @PutMapping("/sections/{sectionId}/items/{itemId}")
     @Operation(summary = "프로필 항목 수정")
     @SecurityRequirement(name = USER_TOKEN_SCHEME)
@@ -95,6 +107,18 @@ class ProfileItemRestController {
                     @PathVariable Long itemId,
                     @RequestBody @Valid ModifyItemRequest request) {
 
+        // [수정된 부분] 모든 비즈니스 로직을 Service Layer로 위임합니다.
+        // 컨트롤러는 요청 데이터를 Command 객체로 만들어 서비스를 호출하는 역할만 담당합니다.
+        var command = new ProfileItemService.ModifyProfileItemCommand(
+                user.getUserId(), // 현재 인증된 사용자 ID
+                sectionId, // URL 경로 변수로부터 섹션 ID
+                itemId, // URL 경로 변수로부터 아이템 ID
+                request.title(), // 요청 본문(request body)으로부터 새로운 항목 이름
+                request.hiddenDescription(), // 요청 본문(request body)으로부터 새로운 숨은 설명
+                request.sortOrder(), // 요청 본문(request body)으로부터 새로운 정렬 순서
+                (Map<String, Object>) request.content() // 요청 본문(request body)으로부터 새로운 기타 내용
+        );
+        profileItemService.modifyProfileItem(command); // 서비스 메소드 호출
     }
 
     @DeleteMapping("/sections/{sectionId}/items/{itemId}")
