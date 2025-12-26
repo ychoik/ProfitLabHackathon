@@ -4,6 +4,7 @@ import com.open.backend.baseline.domain.agent.application.AiPromptRequestDto;
 import com.open.backend.baseline.domain.agent.application.AiPromptRequestQueryService;
 import com.open.backend.baseline.domain.agent.domain.RequestStatus;
 import com.open.backend.baseline.domain.agent.infra.AiPromptRequestListViewDto;
+import com.open.backend.baseline.domain.introduction.application.IntroductionDto;
 import com.open.backend.baseline.domain.introduction.application.IntroductionListViewDto;
 import com.open.backend.baseline.domain.profile.application.ProfileDto;
 import com.open.backend.baseline.domain.profile.application.ProfileService;
@@ -122,6 +123,15 @@ public class AdminRestController {
         Pageable pageable = PageRequest.of(page, size, Sort.by(parseSort(sort)));
 
         return adminService.getAllIntroductions(memberId, pageable);
+    }
+
+    @GetMapping("/introductions/{introductionId}")
+    @Operation(summary = "모든 회원 소개글 목록 조회")
+    @ApiOkResponse
+    @ApiBadRequestResponse
+    @ApiNotFoundResponse
+    IntroductionDto getIntroduction(@PathVariable Long introductionId) {
+        return adminService.getIntroduction(introductionId);
     }
 
 

@@ -2,6 +2,7 @@ package com.open.backend.baseline.domain.admin;
 
 import com.open.backend.baseline.domain.agent.application.IntroductionAiService;
 import com.open.backend.baseline.domain.introduction.application.GenerateIntroductionService;
+import com.open.backend.baseline.domain.introduction.application.IntroductionDto;
 import com.open.backend.baseline.domain.introduction.application.IntroductionListViewDto;
 import com.open.backend.baseline.domain.introduction.application.IntroductionQueryService;
 import com.open.backend.baseline.domain.member.infra.MemberRepository;
@@ -63,6 +64,10 @@ public class AdminService {
 
     public PageResponse<IntroductionListViewDto> getAllIntroductions(Long memberId, Pageable pageable) {
         return introductionQueryService.getIntroductionList(memberId, pageable);
+    }
+
+    public IntroductionDto getIntroduction(Long introductionId) {
+        return introductionQueryService.getIntroduction(introductionId);
     }
 
 
