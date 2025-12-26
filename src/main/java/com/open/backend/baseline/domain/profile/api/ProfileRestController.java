@@ -27,14 +27,14 @@ class ProfileRestController {
 
     @GetMapping("/me")
     @SecurityRequirement(name = USER_TOKEN_SCHEME)
-    @Operation(summary = "내 프로필 조회")
+    @Operation(summary = "[⭕] 내 프로필 조회 - 하위 섹션, 항목 포함")
     @ApiOkResponse
     ProfileDto getMyProfile(@CurrentUser AuthenticatedUser user) {
         return profileService.getProfile(user.getUserId());
     }
 
     @PutMapping("/me")
-    @Operation(summary = "프로필 항목 목록 조회")
+    @Operation(summary = "[⭕] 내 프로필 수정 - 프로필의 기본 정보 수정")
     @SecurityRequirement(name = USER_TOKEN_SCHEME)
     @ApiOkResponse
     @ApiNotFoundResponse

@@ -1,10 +1,6 @@
 package com.open.backend.baseline.domain.profile.api;
 
-import com.open.backend.baseline.domain.profile.api.dto.ItemListResponse;
-import com.open.backend.baseline.domain.profile.api.dto.ItemDetailResponse;
-import com.open.backend.baseline.domain.profile.api.dto.RegisterItemRequest;
-import com.open.backend.baseline.domain.profile.api.dto.RegisterItemResponse;
-import com.open.backend.baseline.domain.profile.api.dto.ModifyItemRequest;
+import com.open.backend.baseline.domain.profile.api.dto.*;
 import com.open.backend.baseline.domain.profile.application.ProfileItemService;
 import com.open.backend.baseline.domain.profile.domain.CreateProfileItemSpec;
 import com.open.backend.baseline.support.docs.ApiBadRequestResponse;
@@ -16,7 +12,6 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
-// import jakarta.transaction.Transactional; // [수정된 부분] @Transactional은 서비스 계층으로 이동했으므로 삭제
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
