@@ -76,7 +76,16 @@ class ProfileSectionRestController {
     void modifySection(@CurrentUser AuthenticatedUser user,
                        @PathVariable Long sectionId,
                        @RequestBody @Valid ModifySectionRequest request) {
-
+        // [수정된 부분] 요청 데이터를 Command 객체로 만들어 서비스 계층에 전달합니다.
+        var command = new ProfileSectionService.ModifySectionCommand(
+                user.getUserId(),
+                sectionId,
+                request.name(),
+                request.description(),
+                request.hiddenDescription(),
+                request.sortOrder()
+        );
+        profileSectionService.modifySection(command);
     }
 
     @DeleteMapping("/{sectionId}")

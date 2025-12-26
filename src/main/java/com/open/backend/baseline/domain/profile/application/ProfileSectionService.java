@@ -37,4 +37,37 @@ public class ProfileSectionService {
     public record RegisterSectionResult(List<Long> sectionIds) {
     }
 
+    /**
+     * [수정된 부분] 프로필 섹션을 수정하는 비즈니스 로직을 수행합니다.
+     * @param command 섹션 수정에 필요한 데이터
+     */
+    public void modifySection(ModifySectionCommand command) {
+        Profile profile = profileRepository.findByMember_Id(command.memberId())
+                .orElseThrow(() -> new NotFoundException("Profile not found for user: " + command.memberId()));
+
+        ProfileSection section = profile.getSections().stream()
+                .filter(s -> s.getProfileSectionId().equals(command.sectionId()))
+                .findFirst()
+                .orElseThrow(() -> new NotFoundException("Section not found with id: " + command.sectionId()));
+
+        section.update(
+                command.name(),
+                command.description(),
+                command.hiddenDescription(),
+                command.sortOrder()
+        );
+    }
+
+    /**
+     * [수정된 부분] 프로필 섹션 수정을 위한 Command 객체
+     */
+    public record ModifySectionCommand(
+            Long memberId,
+            Long sectionId,
+            String name,
+            String description,
+            String hiddenDescription,
+            int sortOrder
+    ) {
+    }
 }

@@ -65,4 +65,17 @@ public class ProfileSection extends BaseEntity {
         item.setProfileSection(this);
     }
 
+    /**
+     * [수정된 부분] 프로필 섹션의 정보를 수정합니다.
+     * @param name 섹션 이름
+     * @param description 섹션 설명
+     * @param hiddenDescription 숨은 설명
+     * @param sortOrder 정렬 순서
+     */
+    public void update(String name, String description, String hiddenDescription, int sortOrder) {
+        this.name = name;
+        this.description = description;
+        this.hiddenDescription = hiddenDescription;
+        this.sortOrder = sortOrder;
+    }
 }
